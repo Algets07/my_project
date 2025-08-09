@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  .about-section {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 3rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.1);
+  }
+
+  .about-section h2,
+  .about-section h4 {
+    font-weight: bold;
+  }
+  .about-section p 
+  {
+    color: black;
+
+}
+  .list-group-item {
+    background: #f8f9fa;
+    border: none;
+    font-size: 1.05rem;
+  }
+
+  .list-group-item::before {
+    content: "✔️ ";
+  }
+
+
+  .highlight {
+    color: #007bff;
+    font-weight: 500;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="about-section">
+    <h2 class="mb-4 text-primary">📘 About Smart Digital Library</h2>
+    <p class="mb-4">
+      <span class="highlight">Smart Digital Library</span> is a modern platform that helps users explore, share, and manage digital books efficiently.
+      Built with intelligent features and a clean interface, it transforms traditional library tasks into seamless digital experiences.
+    </p>
+    <p class="mb-5">
+      Our platform is designed to revolutionize how books are managed, accessed, and recommended. By blending smart search, personalized dashboards,
+      and easy uploads, we enhance the experience for students, educators, and library staff alike.
+    </p>
+
+    <h4 class="text-success mb-3">🌟 Why Choose Us?</h4>
+    <ul class="list-group list-group-flush mb-5">
+      <li class="list-group-item">📚 Intelligent book recommendations</li>
+      <li class="list-group-item">🚀 Fast and easy book uploads</li>
+      <li class="list-group-item">👤 Personalized user dashboards</li>
+      <li class="list-group-item">🔍 Smart search across thousands of books</li>
+    </ul>
+
+    <h4 class="text-danger">🎯 Our Goal</h4>
+    <p>
+     <span class="text-dark">To make digital libraries</span> <span class="highlight">smarter</span>,<span class="text-dark">more</span> <span class="highlight">accessible</span>, <span class="text-dark">and tailored for</span>,<span class="highlight">modern learners.</span>.
+    </p>
+  </div>
+</div>
+{% endblock %}

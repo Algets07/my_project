@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #fff;
+  }
+
+  .dashboard-welcome {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    color: #f1f1f1;
+    padding: 2rem;
+    border-radius: 1rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    text-align: center;
+  }
+
+  .dashboard-welcome h2 {
+    font-weight: 600;
+    font-size: 2rem;
+  }
+
+  .book-card {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border: none;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+  }
+
+  .book-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .card-footer {
+    font-size: 0.875rem;
+    background-color: rgba(0, 0, 0, 0.1);
+    border-top: none;
+    color: #ccc;
+  }
+
+  .btn-primary {
+    background-color: #00c9ff;
+    border: none;
+  }
+
+  .btn-primary:hover {
+    background-color: #00b3e6;
+  }
+
+  .no-books {
+    padding: 1.2rem;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-left: 5px solid #ffc107;
+    border-radius: 0.75rem;
+    color: #fff;
+  }
+</style>
+
+<div class="container-fluid">
+  <!-- Welcome Section -->
+  <div class="dashboard-welcome">
+    <h2>👋 Welcome, {{ request.user.username|title }}</h2>
+    <p class="mt-2">Here are your uploaded books. Keep contributing!</p>
+  </div>
+
+  <!-- Uploaded Books Section -->
+  <h4 class="fw-bold mb-4">📚 Your Uploaded Books</h4>
+
+  {% if user_books %}
+  <div class="row">
+    {% for book in user_books %}
+    <div class="col-md-6 col-lg-4 mb-4">
+      <a href="{% url 'book_detail' book.id %}" class="text-decoration-none text-light">
+        <div class="card h-100 book-card shadow-sm">
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ book.title }}</h5>
+            <p><strong>Author:</strong> {{ book.author }}</p>
+            <p class="small text-light">{{ book.description|truncatewords:20 }}</p>
+            <div class="mt-auto">
+              <a href="{{ book.file.url }}" target="_blank" class="btn btn-sm btn-primary mt-2">📥 Download / View</a>
+            </div>
+          </div>
+          <div class="card-footer">
+            Uploaded on {{ book.uploaded_at|date:"M d, Y" }}
+          </div>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="no-books mt-4 text-center">
+    <p class="mb-0">📭 You haven’t uploaded any books yet.<br>
+      <a href="{% url 'upload_book' %}" class="text-warning text-decoration-underline">Upload your first book here</a>.
+    </p>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

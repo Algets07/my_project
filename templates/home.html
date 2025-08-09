@@ -1,0 +1,272 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+  body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #f8f9fa;
+  }
+
+  .carousel-inner img {
+    height: 550px;
+    object-fit: cover;
+    filter: brightness(0.4);
+  }
+
+  .carousel-caption {
+    transform: translateY(-50%);
+    color: #fff;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+  }
+
+  .carousel-caption h3 {
+    font-size: 2.7rem;
+    font-weight: 700;
+  }
+
+  .carousel-caption p {
+    font-size: 1.25rem;
+  }
+
+  .welcome-heading {
+    font-size: 2.2rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #ffffff;
+  }
+
+  .glass-section {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    backdrop-filter: blur(10px);
+    padding: 3rem;
+    color: #f1f1f1;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  }
+
+  .feature-icon-small {
+    width: 3rem;
+    height: 3rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 0.75rem;
+  }
+
+  .btn-glow {
+    background-color: #00b4d8;
+    border: none;
+    color: #fff;
+  }
+
+  .btn-glow:hover {
+    background-color: #0096c7;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="nav-scroller py-1 mb-2">
+    <nav class="nav d-flex justify-content-between">
+      <a class="p-2 link-secondary text-light" href="#">PYTHON</a>
+      <a class="p-2 link-secondary text-light" href="#">DOT NET</a>
+      <a class="p-2 link-secondary text-light" href="#">JAVA</a>
+      <a class="p-2 link-secondary text-light" href="#">PCB DESIGN</a>
+      <a class="p-2 link-secondary text-light" href="#">EMBEDDED SYSTEM</a>
+      <a class="p-2 link-secondary text-light" href="#">HTML</a>
+      <a class="p-2 link-secondary text-light" href="#">CSS</a>
+      <a class="p-2 link-secondary text-light" href="#">BOOSTSRAP</a>
+      <a class="p-2 link-secondary text-light" href="#">CYBERSECURITY</a>
+  </div>
+
+  <!-- Carousel Section -->
+  <div id="heroCarousel" class="carousel slide shadow rounded mb-5" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="{% static 'Bootstrap/image/360_F_680718441_5m7ued7YCip5WJptUaZs7QtZV4kURXss.jpg' %}" class="d-block w-100" alt="eBooks">
+        <div class="carousel-caption">
+          <h3>📚 Discover Thousands of eBooks</h3>
+          <p>Explore, read, and download your favorite digital titles.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'Bootstrap/image/8.jpg' %}" class="d-block w-100" alt="Read Online">
+        <div class="carousel-caption">
+          <h3>📖 Read Instantly in Your Browser</h3>
+          <p>No downloads needed. Streamlined and fast reading experience.</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <img src="{% static 'Bootstrap/image/1663221065_foto perpus digital.jpg' %}" class="d-block w-100" alt="Upload Books">
+        <div class="carousel-caption">
+          <h3>📤 Upload and Share Books</h3>
+          <p>Contribute to the community by uploading your digital content.</p>
+        </div>
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+    
+<main class="container-fluid">
+  <div class="p-4 p-md-5 mb-4 text-white rounded bg-dark">
+    <div class="col-md-6 px-0">
+      <h1 class="display-4 fst-italic">📚 Smart Digital Library</h1>
+      <p class="lead my-3">Access, upload, and manage a wide variety of eBooks and academic content — anytime, anywhere.</p>
+      <p class="lead mb-0"><a href="{% url 'library' %}" class="text-white fw-bold">Continue reading...</a></p>
+    </div>
+  </div>
+
+  <div class="row mb-2">
+    <div class="col-md-6">
+      <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+        <div class="col p-4 d-flex flex-column position-static">
+          <h3 class="mb-0">📖 Browse Books</h3>
+          <p class="card-text mb-auto">Explore a rich collection of eBooks, journals, and research papers.</p>
+          <a href="{% url 'library' %}" class="stretched-link">Continue reading</a>
+        </div>
+        <div class="col-auto d-none d-lg-block">
+          <img src="{% static 'Bootstrap/image/1.jpeg'%}" alt="none" width="200" height="250">
+
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
+        <div class="col p-4 d-flex flex-column position-static">
+          <h3 class="mb-0">📤 Upload Content</h3>
+          <p class="mb-auto">Contribute by uploading your own books or study materials to the platform.</p>
+          <a href="{% url 'upload_book' %}" class="stretched-link">Uploading Books....</a>
+        </div>
+        <div class="col-auto d-none d-lg-block">
+          <img src="{% static 'Bootstrap/image/images.jpeg'%}" alt="none" width="200" height="250">
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="row g-5">
+  <div class="col-md-8">
+    <h3 class="pb-4 mb-4 fst-italic border-bottom">
+      From the Smart Digital Library Team
+    </h3>
+
+    <article class="blog-post">
+      <h2 class="blog-post-title">Launching the Smart Digital Library</h2>
+      <p class="blog-post-meta">August 1, 2025 by <a href="#">Admin</a></p>
+
+      <p>We’re proud to announce the official launch of <strong>Smart Digital Library</strong> — a dynamic platform designed to provide seamless access to a wide variety of academic resources including eBooks, notes, research papers, and journals.</p>
+      <hr>
+      <p>This platform allows students and faculty to <strong>upload, share, browse, and manage</strong> digital content securely. Whether you're researching for a project or revising for an exam, Smart Digital Library makes knowledge more accessible than ever.</p>
+
+      <h3>Core Features</h3>
+      <ul>
+        <li>📚 Browse thousands of educational documents</li>
+        <li>📤 Upload and share your academic content</li>
+        <li>🔍 Advanced search for quick access</li>
+        <li>🧾 Categorized content by subject, department, and author</li>
+        <li>🔐 User dashboard with personalized libraries</li>
+      </ul>
+
+      <h3>Why Smart Digital Library?</h3>
+      <p>Traditional libraries are limited by location and working hours. Our system works 24/7, from anywhere. With role-based access, it's also secure and efficient for both admin and end users.</p>
+
+      <blockquote class="blockquote">
+        <p>"The Smart Digital Library has redefined how students and faculty interact with knowledge." — Project Team</p>
+      </blockquote>
+    </article>
+
+    <article class="blog-post">
+      <h2 class="blog-post-title">Technology Behind the Library</h2>
+      <p class="blog-post-meta">August 3, 2025 by <a href="#">Developer Team</a></p>
+
+      <p>The Smart Digital Library is built using modern web technologies to ensure speed, security, and scalability.</p>
+
+      <h3>🛠️ Tech Stack Overview</h3>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Technology</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Backend</td>
+            <td>Django (Python)</td>
+          </tr>
+          <tr>
+            <td>Frontend</td>
+            <td>Bootstrap 5 + HTML/CSS</td>
+          </tr>
+          <tr>
+            <td>Database</td>
+            <td>SQLite (Development) / PostgreSQL (Production)</td>
+          </tr>
+          <tr>
+            <td>File Storage</td>
+            <td>Django Media Storage</td>
+          </tr>
+          <tr>
+            <td>Authentication</td>
+            <td>Django User Model</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>We chose Django because of its built-in admin panel, user authentication system, and excellent integration with databases and media files.</p>
+    </article>
+
+    <article class="blog-post">
+      <h2 class="blog-post-title">Impact on Students</h2>
+      <p class="blog-post-meta">August 6, 2025 by <a href="#">Library Contributor</a></p>
+
+      <p>Since its beta launch, the Smart Digital Library has already helped over 500 students by providing access to essential academic materials, especially during exams and project submissions.</p>
+
+      <h3>Feedback Highlights</h3>
+      <ul>
+        <li>💬 "Found all my lecture notes in one place!" — B.Tech Student</li>
+        <li>💬 "Uploaded my own project report for juniors to refer." — Final Year Student</li>
+        <li>💬 "No more panic during last-minute revisions." — Diploma Student</li>
+      </ul>
+
+      <p>We're continuing to improve the system based on your feedback. Features like bookmarking, report download, and content filters are coming soon!</p>
+    </article>
+  </div>
+
+  <!-- Sidebar -->
+  <div class="col-md-4">
+    <div class="position-sticky" style="top: 2rem;">
+      <div class="p-4 mb-3 bg-dark text-white rounded">
+        <h4 class="fst-italic">About</h4>
+        <p class="mb-0">Smart Digital Library is a modern platform that helps users explore, share, and manage digital books efficiently. Built with intelligent features and a clean interface, it transforms traditional library tasks into seamless digital experiences.</p>
+      </div>
+
+      <div class="p-4">
+        <h4 class="fst-italic">Archives</h4>
+        <ol class="list-unstyled mb-0">
+          <li><a href="#">August 2025</a></li>
+          <li><a href="#">July 2025</a></li>
+          <li><a href="#">June 2025</a></li>
+          <li><a href="#">May 2025</a></li>
+        </ol>
+      </div>
+
+      <div class="p-4">
+        <h4 class="fst-italic">Connect with Us</h4>
+        <ol class="list-unstyled">
+          <li><a href="https://github.com/Algets07">GitHub</a></li>
+          <li><a href="https://x.com/">Twitter</a></li>
+          <li><a href="https://www.facebook.com/">Facebook</a></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

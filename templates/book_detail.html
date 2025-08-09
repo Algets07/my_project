@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+  body {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    background-size: cover;
+    background-position: center;
+    min-height: 100vh;
+  }
+
+  .book-section {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    padding: 2rem;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.1);
+    
+  }
+
+  .review-box {
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    background-color: #f9f9f9;
+  }
+
+  .btn-back {
+    margin-top: 2rem;
+  }
+
+  textarea.form-control {
+    min-height: 100px;
+  }
+
+  .form-label {
+    font-weight: 500;
+  }
+
+  .rating-select {
+    width: 100%;
+    max-width: 120px;
+  }
+</style>
+
+<div class="container-fluid">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 book-section">
+      <div class="row">
+        <!-- Book Info -->
+        <div class="col-md-6 mb-4 mb-md-0">
+          <h2 class="mb-3 text-dark">{{ book.title }}</h2>
+          <p class="text-dark"><strong>Author:</strong> {{ book.author }}</p>
+          <p  class="text-dark"><strong>Description:</strong> {{ book.description }}</p>
+          <p  class="text-dark"><strong>Uploaded by:</strong> {{ book.uploaded_by.username }} on {{ book.uploaded_at|date:"M d, Y" }}</p>
+          <a href="{{ book.file.url }}" class="btn btn-primary mt-2" target="_blank">📥 Download / View</a>
+
+          <hr class="my-4">
+
+          <h4  class="text-dark">⭐ Reviews ({{ reviews.count }})</h4>
+          {% for review in reviews %}
+          <div class="review-box mb-3">
+            <p  class="text-dark"><strong>{{ review.user.username }}</strong> - Rated: {{ review.rating }} / 5</p>
+            <p  class="text-dark">{{ review.comment }}</p>
+            <small class="text-muted text-dark">{{ review.created_at|date:"M d, Y H:i" }}</small>
+          </div>
+          {% empty %}
+          <p  class="text-dark">No reviews yet. Be the first to review this book.</p>
+          {% endfor %}
+        </div>
+
+        <!-- Review Form -->
+        <div class="col-md-6">
+          {% if user.is_authenticated %}
+          <form method="POST" class="p-3 bg-light rounded shadow-sm">
+            {% csrf_token %}
+            <h5 class="mb-3 text-dark">📝 Leave a Review</h5>
+            <div class="mb-3">
+              <label for="rating" class="form-label text-dark">Rating</label>
+              <select name="rating" id="rating" class="form-control rating-select text-dark" required>
+                <option value="" disabled selected>Choose</option>
+                {% for i in "12345" %}
+                  <option value="{{ i }}">{{ i }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="mb-3">
+              <label for="comment" class="form-label text-dark">Comment</label>
+              <textarea name="comment" id="comment" class="form-control text-dark" placeholder="Write your feedback..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark w-100">Submit Review</button>
+          </form>
+          {% else %}
+          <div class="alert alert-warning mt-3">
+            <a href="{% url 'login' %}" class="alert-link">Login</a> to leave a review.
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="text-center btn-back">
+        <a href="{% url 'library' %}" class="btn btn-dark btn-sm">← Back to Library</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

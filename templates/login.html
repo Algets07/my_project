@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+  .signup-section {
+    min-height: 100vh;
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1rem;
+  }
+
+  .signup-form {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    padding: 2.5rem;
+    color: #fff;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+  }
+
+  .signup-form .form-control {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid #ced4da;
+  }
+
+  .signup-form .form-control::placeholder {
+    color: #dee2e6;
+  }
+
+  .signup-form .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.25);
+    color: #fff;
+    border-color: #86b7fe;
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+  }
+
+  .signup-form label {
+    color: #e0e0e0;
+  }
+
+  .alert {
+    font-size: 0.95rem;
+  }
+
+  .signup-img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 1rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+
+  .btn-dark:hover {
+    background-color: #fff;
+    color: #000;
+    border-color: #000;
+  }
+</style>
+
+<section class="signup-section">
+  <div class="container-fluid">
+    <div class="row align-items-center justify-content-center">
+      <div class="col-lg-6 mb-4 mb-lg-0 text-center">
+        <img src="{% static 'Bootstrap/image/sign.webp' %}" alt="Sign Up Image" class="signup-img">
+      </div>
+      <div class="col-lg-5">
+        <form class="signup-form" method="POST" action="{% url 'login' %}">
+          <h3 class="text-center mb-4">LOGIN</h3>
+          {% csrf_token %}
+          {% if messages %}
+            {% for msg in messages %}
+              <div class="alert alert-danger text-center">{{ msg }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="username" name="username" placeholder="Username" required>
+          </div>
+
+          <div class="form-floating mb-3">
+            <input type="password" class="form-control" id="password1" name="password1" placeholder="Password" required>
+          </div>
+          <button class="w-100 btn btn-lg btn-dark" type="submit">LOGIN</button>
+          <hr class="my-4">
+          <p class="text-center text-light">No Account <a href="{% url 'signup' %}" class="text-info">SIGNUP</a></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+            

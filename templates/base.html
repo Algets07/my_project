@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Digital Library</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+  <link rel="icon" href="{% static 'Bootstrap/image/favicon.png' %}" type="image/png">
+
+  <style>
+    body {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: #f8f9fa;
+    }
+
+    .navbar {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar-brand span {
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      color: #ddd !important;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #01060d !important;
+      font-weight: bold;
+    }
+
+    .btn-outline-dark {
+      color: #fff;
+      border-color: #fff;
+    }
+
+    .btn-outline-dark:hover {
+      background-color: #00040b;
+      border-color: #00060e;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      padding-top: 80px;
+      padding-bottom: 40px;
+    }
+
+    footer {
+    background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+    color: #fcfbfa;
+    }
+
+    .footer-icon svg {
+      fill: #adb5bd;
+      transition: fill 0.3s ease-in-out;
+    }
+
+    .footer-icon svg:hover {
+      fill: #ffffff;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .card {
+      border-radius: 1rem;
+    }
+
+    .card-footer {
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center" href="{% url 'index' %}">
+      <img src="{% static 'Bootstrap/image/logoo.jpg'%}" alt="icon" width="50" height="50" class="rounded-3 me-2">
+      <span>SMART DIGITAL LIBRARY</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        {% if request.user.is_authenticated %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'upload_book' %}">Upload</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}">Profile</a></li>
+          <li class="nav-item"><a class="btn btn-outline-dark ms-2" href="{% url 'logout' %}">Logout</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'index' %}#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'faqs' %}">FAQs</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
+          <li class="nav-item"><a class="btn btn-outline-dark ms-2" href="{% url 'signup' %}">Signup</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="content-wrapper container-fluid-fluid animate__animated animate__fadeIn">
+  {% block content %}
+  {% endblock %}
+</div>
+
+<!-- Footer with Social Media -->
+<footer class="text-center text-muted">
+  <svg class="d-none">
+    <symbol id="facebook" viewBox="0 0 16 16">
+      <path d="M8.94 0H7.06C3.16 0 0 3.16 0 7.06v1.88C0 12.84 3.16 16 7.06 16h1.88C12.84 16 16 12.84 16 8.94V7.06C16 3.16 12.84 0 8.94 0zm.27 8.89H8.22v4.89H6.39V8.89H5.44V7.16h.95V6.17c0-.79.39-2.02 2.02-2.02l1.48.01v1.65H8.9c-.16 0-.38.08-.38.42v.93h1.52l-.23 1.73z"/>
+    </symbol>
+    <symbol id="instagram" viewBox="0 0 16 16">
+      <path d="M8 0C5.76 0 5.52.01 4.68.05c-.84.04-1.42.17-1.92.36a3.88 3.88 0 0 0-1.4.92A3.88 3.88 0 0 0 .36 2.76c-.2.5-.32 1.08-.36 1.92C0 5.52 0 5.76 0 8s.01 2.48.05 3.32c.04.84.17 1.42.36 1.92.2.5.47.94.92 1.4a3.88 3.88 0 0 0 1.4.92c.5.2 1.08.32 1.92.36C5.52 16 5.76 16 8 16s2.48-.01 3.32-.05c.84-.04 1.42-.17 1.92-.36a3.88 3.88 0 0 0 1.4-.92 3.88 3.88 0 0 0 .92-1.4c.2-.5.32-1.08.36-1.92.04-.84.05-1.08.05-3.32s-.01-2.48-.05-3.32c-.04-.84-.17-1.42-.36-1.92a3.88 3.88 0 0 0-.92-1.4 3.88 3.88 0 0 0-1.4-.92c-.5-.2-1.08-.32-1.92-.36C10.48.01 10.24 0 8 0zM8 3.9a4.1 4.1 0 1 1 0 8.2 4.1 4.1 0 0 1 0-8.2zm0 6.7a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zm4.9-6.8a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"/>
+    </symbol>
+  </svg>
+
+  <div class="container-fluid py-4 border-top">
+    <div class="row">
+      <div class="col-md-6 text-start mb-3 mb-md-0">
+        <p class="mb-0 text-light">&copy; 2025 Smart Digital Library. All rights reserved.</p>
+      </div>
+      <div class="col-md-6 d-flex justify-content-md-end justify-content-center">
+        <a href="#" class="ms-3 footer-icon" aria-label="Instagram"><svg class="bi" width="24" height="24"><use xlink:href="#instagram"/></svg></a>
+        <a href="#" class="ms-3 footer-icon" aria-label="Facebook"><svg class="bi" width="24" height="24"><use xlink:href="#facebook"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
