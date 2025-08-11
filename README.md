@@ -21,27 +21,31 @@ It allows users to browse, search, and manage digital resources with ease.
    ```bash
    git clone <repository-url>
    cd "SMART DIGITAL LIBRARY SYSTEM"
-2 Create a virtual environment
+2. Create a virtual environment
 
 python -m venv venv
+
 source venv/bin/activate   # On macOS/Linux
+
 venv\Scripts\activate      # On Windows
 
-3 Install dependencies
+
+3. Install dependencies
 
 pip install -r requirements.txt
-Run database migrations
+
+4. Run database migrations
 
 python manage.py migrate
 
-4 Create a superuser
+5. Create a superuser
 
 python manage.py createsuperuser
 
-5 Start the development server
+6. Start the development server
 
 python manage.py runserver
 
-6 Open your browser and go to
+7. Open your browser and go to
 
 http://127.0.0.1:8000/
